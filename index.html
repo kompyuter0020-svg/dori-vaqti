@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dori eslatma</title>
+<style>
+:root{
+  --paper:#F3F6F4; --card:#FFFFFF; --ink:#14263B; --muted:#5E6E7E; --line:#D9E1E0;
+  --blue:#2E5BFF; --amber:#F2A33A; --green:#2E9D6B; --red:#D64545;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0F1A26; --card:#172536; --ink:#EAF0F6; --muted:#97A7B8; --line:#26384C; --blue:#6C8CFF; --amber:#F5B55A; --green:#4CC38A; --red:#FF7B7B;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.4rem;margin:0 0 16px}
+.next{background:var(--ink);color:var(--paper);border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.capsule{flex:none;width:64px;height:28px;border-radius:14px;background:linear-gradient(90deg,var(--blue) 50%,var(--amber) 50%);transform:rotate(-35deg)}
+.next small{opacity:.75;display:block}
+.next .big{font-size:1.9rem;font-weight:800;line-height:1.15}
+.next.empty{background:var(--card);color:var(--muted);border:1px dashed var(--line)}
+.banner{display:none;background:var(--red);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-weight:700}
+.banner button{margin-top:8px;background:#fff;color:var(--red);border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+h2{font-size:1.05rem;margin:0 0 12px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);margin-top:0;width:auto;padding:11px 14px}
+.dose{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dose:first-of-type{border-top:0}
+.dose .t{font-weight:800;font-size:1.1rem;min-width:56px}
+.dose .n{flex:1}.dose .n small{color:var(--muted);display:block}
+.dose.taken .n,.dose.taken .t{text-decoration:line-through;color:var(--muted)}
+.dose.late .t{color:var(--red)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--green);font-size:1.3rem;cursor:pointer}
+.dose.taken .tick{background:var(--green);border-color:var(--green);color:#fff}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.8rem;text-decoration:underline}
+.empty-t{color:var(--muted);margin:4px 0}
+.note{font-size:.8rem;color:var(--muted)}
+.med{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.med:first-of-type{border-top:0}
+@media (prefers-reduced-motion:no-preference){.banner.on{animation:pulse 1s ease-in-out 3}}
+@keyframes pulse{50%{transform:scale(1.02)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dori eslatma</h1>
+
+  <div class="banner" id="banner" role="alert"><span id="bannerText"></span><br><button id="bannerBtn">Ichdim</button></div>
+
+  <div class="next" id="next"></div>
+
+  <div class="card">
+    <h2>Bugungi dorilar</h2>
+    <div id="today"></div>
+  </div>
+
+  <div class="card">
+    <h2>Yangi dori qo‘shish</h2>
+    <label for="name">Dori nomi</label>
+    <input id="name" placeholder="Masalan: Vitamin D">
+    <label for="dose">Miqdori (ixtiyoriy)</label>
+    <input id="dose" placeholder="1 ta tabletka, ovqatdan keyin">
+    <label for="time">Ichish vaqti</label>
+    <div class="row">
+      <input id="time" type="time" value="08:00">
+      <button class="btn ghost" id="addTime" type="button">Vaqt qo‘shish</button>
+    </div>
+    <div class="times" id="timeChips"></div>
+    <button class="btn" id="save" type="button">Dorini saqlash</button>
+  </div>
+
+  <div class="card">
+    <h2>Barcha dorilar</h2>
+    <div id="list"></div>
+    <p class="note" style="margin-top:12px">Eslatma ishlashi uchun bu sahifa ochiq turishi kerak. Telefonda sahifani bosh ekranga qo‘shing va bildirishnomalarga ruxsat bering.</p>
+    <button class="btn ghost" id="perm" type="button" style="margin-top:8px">Bildirishnomaga ruxsat berish</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const dayKey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+
+let meds = [], taken = {}, alerted = {}, formTimes = [];
+try{ meds = JSON.parse(localStorage.getItem('dori_meds')||'[]'); taken = JSON.parse(localStorage.getItem('dori_taken')||'{}'); }catch(e){}
+function persist(){ try{ localStorage.setItem('dori_meds',JSON.stringify(meds)); localStorage.setItem('dori_taken',JSON.stringify(taken)); }catch(e){} }
+
+function esc(s){ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toMin(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+
+function todayDoses(){
+  const key = dayKey(new Date()), done = taken[key]||{};
+  const out = [];
+  meds.forEach(m=>m.times.forEach(t=>out.push({med:m,time:t,id:m.id+'|'+t,done:!!done[m.id+'|'+t]})));
+  return out.sort((a,b)=>toMin(a.time)-toMin(b.time));
+}
+
+function render(){
+  const now = new Date(), nowMin = now.getHours()*60+now.getMinutes();
+  const doses = todayDoses();
+
+  // today list
+  $('today').innerHTML = doses.length ? doses.map(d=>{
+    const late = !d.done && toMin(d.time)<nowMin;
+    return `<div class="dose ${d.done?'taken':''} ${late?'late':''}">
+      <div class="t">${d.time}</div>
+      <div class="n">${esc(d.med.name)}<small>${esc(d.med.dose||'')}${late?' · vaqti o‘tdi':''}</small></div>
+      <button class="tick" data-id="${d.id}" aria-label="${d.done?'Belgini olib tashlash':'Ichdim deb belgilash'}">✓</button>
+    </div>`;
+  }).join('') : '<p class="empty-t">Hali dori qo‘shilmagan. Pastdagi shakldan birinchi dorini qo‘shing.</p>';
+
+  // next dose hero
+  const pending = doses.filter(d=>!d.done);
+  const upcoming = pending.find(d=>toMin(d.time)>=nowMin) || pending[0];
+  const el = $('next');
+  if(!doses.length){ el.className='next empty'; el.innerHTML='<div>Keyingi dori bu yerda ko‘rinadi.</div>'; }
+  else if(!pending.length){ el.className='next'; el.innerHTML='<div class="capsule"></div><div><small>Bugun</small><div class="big">Hammasi ichildi</div></div>'; }
+  else {
+    const diff = toMin(upcoming.time)-nowMin;
+    let when;
+    if(diff<0) when = 'vaqti o‘tdi';
+    else if(diff===0) when = 'hozir';
+    else when = (diff>=60? Math.floor(diff/60)+' soat ':'')+(diff%60? diff%60+' daqiqadan keyin':'dan keyin');
+    el.className='next';
+    el.innerHTML=`<div class="capsule"></div><div><small>Keyingi dori · ${upcoming.time}</small><div class="big">${esc(upcoming.med.name)}</div><small>${when}</small></div>`;
+  }
+
+  // all meds
+  $('list').innerHTML = meds.length ? meds.map(m=>`<div class="med"><div>${esc(m.name)}<br><span class="note">${m.times.join(', ')}</span></div><button class="del" data-del="${m.id}">O‘chirish</button></div>`).join('') : '<p class="empty-t">Ro‘yxat bo‘sh.</p>';
+}
+
+function renderChips(){
+  $('timeChips').innerHTML = formTimes.map(t=>`<span class="chip">${t}<button data-rm="${t}" aria-label="${t} ni olib tashlash">×</button></span>`).join('');
+}
+
+// events
+$('addTime').onclick = ()=>{ const t=$('time').value; if(t && !formTimes.includes(t)){ formTimes.push(t); formTimes.sort(); renderChips(); } };
+$('timeChips').onclick = e=>{ const t=e.target.dataset.rm; if(t){ formTimes=formTimes.filter(x=>x!==t); renderChips(); } };
+$('save').onclick = ()=>{
+  const name=$('name').value.trim();
+  if(!formTimes.length && $('time').value) formTimes=[$('time').value];
+  if(!name){ $('name').focus(); return; }
+  meds.push({id:Date.now().toString(36),name,dose:$('dose').value.trim(),times:[...formTimes]});
+  persist(); $('name').value=''; $('dose').value=''; formTimes=[]; renderChips(); render();
+};
+$('today').onclick = e=>{
+  const b=e.target.closest('.tick'); if(!b) return;
+  const key=dayKey(new Date()); taken[key]=taken[key]||{};
+  if(taken[key][b.dataset.id]) delete taken[key][b.dataset.id]; else taken[key][b.dataset.id]=true;
+  persist(); render();
+};
+$('list').onclick = e=>{
+  const id=e.target.dataset.del; if(!id) return;
+  if(confirm('Bu dorini o‘chirasizmi?')){ meds=meds.filter(m=>m.id!==id); persist(); render(); }
+};
+$('perm').onclick = ()=>{
+  if(!('Notification' in window)){ alert('Brauzeringiz bildirishnomani qo‘llamaydi.'); return; }
+  Notification.requestPermission().then(p=>{ $('perm').textContent = p==='granted' ? 'Bildirishnoma yoqilgan' : 'Ruxsat berilmadi'; });
+};
+
+// alarm
+let audioCtx;
+function beep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(s=>{
+      const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.frequency.value=880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.2,audioCtx.currentTime+s);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+s+0.25);
+      o.start(audioCtx.currentTime+s); o.stop(audioCtx.currentTime+s+0.3);
+    });
+  }catch(e){}
+}
+let ringing = null;
+function ring(d){
+  ringing = d;
+  $('bannerText').textContent = d.time+' — '+d.med.name+' ichish vaqti keldi'+(d.med.dose?' ('+d.med.dose+')':'');
+  $('banner').style.display='block'; $('banner').classList.add('on');
+  beep();
+  if('Notification' in window && Notification.permission==='granted'){
+    try{ new Notification('Dori vaqti: '+d.med.name, {body:d.time+(d.med.dose?' · '+d.med.dose:'')}); }catch(e){}
+  }
+  if(navigator.vibrate) navigator.vibrate([300,150,300]);
+}
+$('bannerBtn').onclick = ()=>{
+  if(ringing){ const key=dayKey(new Date()); taken[key]=taken[key]||{}; taken[key][ringing.id]=true; persist(); ringing=null; }
+  $('banner').style.display='none'; $('banner').classList.remove('on'); render();
+};
+function tick(){
+  const now=new Date(), key=dayKey(now), hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  todayDoses().forEach(d=>{
+    const ak=key+'|'+d.id;
+    if(!d.done && d.time===hm && !alerted[ak]){ alerted[ak]=true; ring(d); }
+  });
+  render();
+}
+render(); renderChips();
+setInterval(tick, 15000);
+</script>
+</body>
+</html>
