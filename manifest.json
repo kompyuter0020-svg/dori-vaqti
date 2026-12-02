@@ -1,11 +1,21 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "name": "Dori Vaqti",
+  "short_name": "Dori Vaqti",
+  "description": "Dorilarni vaqtida ichishni eslatuvchi ilova",
+  "start_url": "./",
   "display": "standalone",
-  "name": "Dori vaqti",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "dori vaqti",
-  "start_url": "/",
-  "theme_color": "#ffffff"
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./dori-icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./dori-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
