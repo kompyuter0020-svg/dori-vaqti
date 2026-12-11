@@ -53,14 +53,94 @@ input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1p
 .med:first-of-type{border-top:0}
 @media (prefers-reduced-motion:no-preference){.banner.on{animation:pulse 1s ease-in-out 3}}
 @keyframes pulse{50%{transform:scale(1.02)}}
+
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:16px}
+.tab{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;padding:11px 8px;border-radius:12px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff}
+.tab .cnt{background:var(--amber);color:#14263B;border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:6px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.cat{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.cat[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prod{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.prod:first-child{border-top:0}
+.pill{flex:none;width:46px;height:22px;border-radius:11px;background:linear-gradient(90deg,var(--blue) 50%,var(--amber) 50%);transform:rotate(-35deg)}
+.prod .pi{flex:1;min-width:0}
+.prod .pi small{display:block;color:var(--muted)}
+.price{font-weight:800}
+.rxtag{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:1px 8px;font-size:.75rem;margin-left:6px}
+.pa{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mini{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 11px;font:inherit;font-size:.82rem;cursor:pointer;font-weight:700}
+.mini.add{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mini:disabled{opacity:.55;cursor:not-allowed}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .cn{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;padding:12px 0 0;border-top:2px solid var(--line);margin-top:6px}
+.msg{margin-top:12px;padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:.9rem;display:none;white-space:pre-wrap}
+
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top h1{margin:0}
+.burger{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.4rem;cursor:pointer;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:19}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(310px,84vw);background:var(--card);border-right:1px solid var(--line);transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:20;display:flex;flex-direction:column;padding:20px 14px;overflow-y:auto}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;align-items:center;gap:12px;padding:0 6px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.dhead img{width:48px;height:48px;border-radius:12px}
+.dhead b{display:block;font-size:1.1rem}
+.dhead small{color:var(--muted)}
+.mi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:13px 10px;border-radius:12px;cursor:pointer;text-align:left}
+.mi:hover,.mi:focus-visible{background:var(--paper)}
+.mi .ic{width:26px;text-align:center;font-size:1.2rem}
+.mi .bd{margin-left:auto;background:var(--amber);color:#14263B;border-radius:999px;padding:1px 9px;font-size:.78rem}
+.dfoot{margin-top:auto;padding:14px 10px 0;font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.tab{font-size:.88rem;padding:11px 4px}
+.mapbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mapbtns a{flex:1;min-width:140px;text-align:center;text-decoration:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:700}
+.ph{padding:12px 0;border-top:1px solid var(--line)}
+.ph:first-child{border-top:0}
+.ph b{display:block}
+.ph small{display:block;color:var(--muted)}
+.ph .links{display:flex;gap:8px;margin-top:8px}
+.ph .links a{text-decoration:none;color:var(--blue);font-weight:700;font-size:.9rem}
+.dist{float:right;color:var(--green);font-weight:800;font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Dori eslatma</h1>
+  <div class="top">
+    <button class="burger" id="menuBtn" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="drawer">☰</button>
+    <h1>Dori eslatma</h1>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <nav class="drawer" id="drawer" aria-label="Asosiy menyu">
+    <div class="dhead">
+      <img src="dori-icon-512.png" alt="">
+      <div><b>Dori eslatma</b><small>Menyu</small></div>
+    </div>
+    <button class="mi" data-go="today" type="button"><span class="ic">⏰</span>Bugungi dorilar</button>
+    <button class="mi" data-go="meds" type="button"><span class="ic">💊</span>Barcha dorilarim</button>
+    <button class="mi" data-go="add" type="button"><span class="ic">➕</span>Yangi dori qo‘shish</button>
+    <button class="mi" data-go="shop" type="button"><span class="ic">🏪</span>Online apteka</button>
+    <button class="mi" data-go="cart" type="button"><span class="ic">🛒</span>Savat<span class="bd" id="menuCnt" hidden>0</span></button>
+    <button class="mi" data-go="map" type="button"><span class="ic">📍</span>Aptekalar joylashuvi</button>
+    <button class="mi" data-go="notify" type="button"><span class="ic">🔔</span>Bildirishnoma</button>
+    <div class="dfoot">Dori ichishdan oldin shifokor yoki farmatsevt bilan maslahatlashing.</div>
+  </nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabRem" role="tab" aria-selected="true" type="button">Eslatma</button>
+    <button class="tab" id="tabShop" role="tab" aria-selected="false" type="button">Online apteka<span class="cnt" id="cartCnt" hidden>0</span></button>
+    <button class="tab" id="tabMap" role="tab" aria-selected="false" type="button">Aptekalar</button>
+  </div>
 
   <div class="banner" id="banner" role="alert"><span id="bannerText"></span><br><button id="bannerBtn">Ichdim</button></div>
 
+  <div id="viewRem">
   <div class="next" id="next"></div>
 
   <div class="card">
@@ -88,6 +168,50 @@ input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1p
     <div id="list"></div>
     <p class="note" style="margin-top:12px">Eslatma ishlashi uchun bu sahifa ochiq turishi kerak. Telefonda sahifani bosh ekranga qo‘shing va bildirishnomalarga ruxsat bering.</p>
     <button class="btn ghost" id="perm" type="button" style="margin-top:8px">Bildirishnomaga ruxsat berish</button>
+  </div>
+  </div>
+
+  <div id="viewShop" hidden>
+    <div class="card">
+      <h2>Dorixona katalogi</h2>
+      <input id="q" type="search" placeholder="Dori nomini qidiring" aria-label="Qidirish">
+      <div class="cats" id="cats" style="margin-top:10px"></div>
+      <div id="shopList"></div>
+      <p class="note" style="margin-top:10px">Narxlar namunaviy. Retsept bilan beriladigan dorilar savatga qo‘shilmaydi. Dori ichishdan oldin shifokor yoki farmatsevt bilan maslahatlashing.</p>
+    </div>
+
+    <div class="card" id="cartCard">
+      <h2>Savat</h2>
+      <div id="cartList"></div>
+      <div id="checkout">
+        <label for="cName">Ismingiz</label>
+        <input id="cName" autocomplete="name">
+        <label for="cPhone">Telefon raqami</label>
+        <input id="cPhone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+        <label for="cAddr">Yetkazib berish manzili</label>
+        <input id="cAddr" autocomplete="street-address">
+        <button class="btn" id="order" type="button">Buyurtma berish</button>
+        <div class="msg" id="orderMsg" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewMap" hidden>
+    <div class="card">
+      <h2>Aptekalar joylashuvi</h2>
+      <p class="note" style="margin:0 0 10px">Joylashuvingizga eng yaqin aptekalarni xaritada topadi. Joylashuv faqat shu qurilmada ishlatiladi, hech qayerga yuborilmaydi.</p>
+      <button class="btn" id="locate" type="button" style="margin-top:0">📍 Yaqin aptekalarni topish</button>
+      <div class="msg" id="locMsg" role="status"></div>
+      <div class="mapbtns">
+        <a id="gmap" href="https://www.google.com/maps/search/apteka" target="_blank" rel="noopener">Google Maps</a>
+        <a id="ymap" href="https://yandex.uz/maps/?text=apteka" target="_blank" rel="noopener">Yandex Maps</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bizning aptekalar</h2>
+      <input id="phq" type="search" placeholder="Nomi yoki manzil bo‘yicha qidiring" aria-label="Aptekani qidirish">
+      <div id="pharmList" style="margin-top:8px"></div>
+    </div>
   </div>
 </div>
 
@@ -212,6 +336,267 @@ function tick(){
 }
 render(); renderChips();
 setInterval(tick, 15000);
+
+// ===== Online apteka =====
+// Buyurtma qabul qiladigan Telegram username (@siz) yoki telefonni shu yerga yozing:
+const SHOP = { telegram:'', phone:'' };
+const PRODUCTS = [
+  {id:'p1',name:'Paratsetamol 500 mg',cat:'Og‘riq va harorat',info:'20 ta tabletka',price:6000},
+  {id:'p2',name:'Ibuprofen 200 mg',cat:'Og‘riq va harorat',info:'20 ta tabletka',price:12000},
+  {id:'p3',name:'Ibuprofen 400 mg',cat:'Og‘riq va harorat',info:'10 ta tabletka',price:14000},
+  {id:'p4',name:'Analgin 500 mg',cat:'Og‘riq va harorat',info:'10 ta tabletka',price:5000},
+  {id:'p5',name:'Sitramon',cat:'Og‘riq va harorat',info:'10 ta tabletka',price:6000},
+  {id:'p6',name:'Askofen',cat:'Og‘riq va harorat',info:'10 ta tabletka',price:7000},
+  {id:'p7',name:'No-shpa 40 mg',cat:'Og‘riq va harorat',info:'24 ta tabletka',price:18000},
+  {id:'p8',name:'Spazmalgon',cat:'Og‘riq va harorat',info:'20 ta tabletka',price:16000},
+  {id:'p9',name:'Nimesulid 100 mg',cat:'Og‘riq va harorat',info:'20 ta tabletka',price:15000},
+  {id:'p10',name:'Diklofenak gel 1%',cat:'Og‘riq va harorat',info:'50 g',price:18000},
+  {id:'p11',name:'Ibuprofen gel 5%',cat:'Og‘riq va harorat',info:'50 g',price:22000},
+  {id:'p12',name:'Bolalar paratsetamol sirop',cat:'Og‘riq va harorat',info:'100 ml',price:18000},
+  {id:'p13',name:'Bolalar ibuprofen sirop',cat:'Og‘riq va harorat',info:'100 ml',price:28000},
+  {id:'p14',name:'Aspirin 500 mg',cat:'Shamollash va yo‘tal',info:'20 ta tabletka',price:12000},
+  {id:'p15',name:'Teraflyu',cat:'Shamollash va yo‘tal',info:'10 ta paket',price:45000},
+  {id:'p16',name:'Koldrex',cat:'Shamollash va yo‘tal',info:'10 ta tabletka',price:30000},
+  {id:'p17',name:'Fervex',cat:'Shamollash va yo‘tal',info:'8 ta paket',price:55000},
+  {id:'p18',name:'Ambroksol 30 mg',cat:'Shamollash va yo‘tal',info:'20 ta tabletka',price:9000},
+  {id:'p19',name:'Ambroksol sirop',cat:'Shamollash va yo‘tal',info:'100 ml',price:22000},
+  {id:'p20',name:'Bromgeksin 8 mg',cat:'Shamollash va yo‘tal',info:'25 ta tabletka',price:8000},
+  {id:'p21',name:'Mukaltin',cat:'Shamollash va yo‘tal',info:'10 ta tabletka',price:4000},
+  {id:'p22',name:'Lazolvan sirop',cat:'Shamollash va yo‘tal',info:'100 ml',price:40000},
+  {id:'p23',name:'ACC 200 mg',cat:'Shamollash va yo‘tal',info:'20 ta tabletka',price:55000},
+  {id:'p24',name:'Strepsils',cat:'Shamollash va yo‘tal',info:'24 ta pastilka',price:38000},
+  {id:'p25',name:'Naftizin burun tomchisi',cat:'Shamollash va yo‘tal',info:'10 ml',price:8000},
+  {id:'p26',name:'Otrivin burun spreyi',cat:'Shamollash va yo‘tal',info:'10 ml',price:38000},
+  {id:'p27',name:'Akvamaris burun spreyi',cat:'Shamollash va yo‘tal',info:'30 ml',price:30000},
+  {id:'p28',name:'Ingalipt gorlo spreyi',cat:'Shamollash va yo‘tal',info:'25 g',price:25000},
+  {id:'p29',name:'Aktivlangan ko‘mir',cat:'Oshqozon va hazm',info:'10 ta tabletka',price:3000},
+  {id:'p30',name:'Smekta',cat:'Oshqozon va hazm',info:'10 ta paket',price:40000},
+  {id:'p31',name:'Polisorb',cat:'Oshqozon va hazm',info:'12 g',price:50000},
+  {id:'p32',name:'Mezim forte',cat:'Oshqozon va hazm',info:'20 ta tabletka',price:38000},
+  {id:'p33',name:'Festal',cat:'Oshqozon va hazm',info:'20 ta draje',price:20000},
+  {id:'p34',name:'Omeprazol 20 mg',cat:'Oshqozon va hazm',info:'30 ta kapsula',price:22000},
+  {id:'p35',name:'Almagel',cat:'Oshqozon va hazm',info:'170 ml',price:40000},
+  {id:'p36',name:'Maalox',cat:'Oshqozon va hazm',info:'20 ta tabletka',price:60000},
+  {id:'p37',name:'Loperamid 2 mg',cat:'Oshqozon va hazm',info:'10 ta kapsula',price:8000},
+  {id:'p38',name:'Regidron',cat:'Oshqozon va hazm',info:'4 ta paket',price:30000},
+  {id:'p39',name:'Linex',cat:'Oshqozon va hazm',info:'16 ta kapsula',price:75000},
+  {id:'p40',name:'Pankreatin',cat:'Oshqozon va hazm',info:'50 ta tabletka',price:8000},
+  {id:'p41',name:'Espumizan',cat:'Oshqozon va hazm',info:'25 ta kapsula',price:55000},
+  {id:'p42',name:'Loratadin 10 mg',cat:'Allergiya',info:'10 ta tabletka',price:9000},
+  {id:'p43',name:'Setirizin 10 mg',cat:'Allergiya',info:'10 ta tabletka',price:12000},
+  {id:'p44',name:'Suprastin 25 mg',cat:'Allergiya',info:'20 ta tabletka',price:20000},
+  {id:'p45',name:'Tavegil 1 mg',cat:'Allergiya',info:'10 ta tabletka',price:30000},
+  {id:'p46',name:'Fenistil gel',cat:'Allergiya',info:'30 g',price:65000},
+  {id:'p47',name:'Desloratadin 5 mg',cat:'Allergiya',info:'10 ta tabletka',price:45000},
+  {id:'p48',name:'Kalsiy glyukonat 500 mg',cat:'Allergiya',info:'10 ta tabletka',price:4000},
+  {id:'p49',name:'Vitamin C 500 mg',cat:'Vitaminlar',info:'30 ta tabletka',price:25000},
+  {id:'p50',name:'Askorbin kislota',cat:'Vitaminlar',info:'50 ta tabletka',price:5000},
+  {id:'p51',name:'Vitamin D3 2000 IU',cat:'Vitaminlar',info:'60 ta kapsula',price:55000},
+  {id:'p52',name:'Vitamin D3 tomchi',cat:'Vitaminlar',info:'10 ml',price:45000},
+  {id:'p53',name:'Magniy B6',cat:'Vitaminlar',info:'50 ta tabletka',price:40000},
+  {id:'p54',name:'Vitamin B kompleks',cat:'Vitaminlar',info:'30 ta tabletka',price:45000},
+  {id:'p55',name:'Omega-3 1000 mg',cat:'Vitaminlar',info:'60 ta kapsula',price:120000},
+  {id:'p56',name:'Kalsiy D3',cat:'Vitaminlar',info:'60 ta tabletka',price:70000},
+  {id:'p57',name:'Temir + vitamin C',cat:'Vitaminlar',info:'30 ta tabletka',price:60000},
+  {id:'p58',name:'Multivitamin kattalar uchun',cat:'Vitaminlar',info:'60 ta tabletka',price:90000},
+  {id:'p59',name:'Folat kislotasi 1 mg',cat:'Vitaminlar',info:'30 ta tabletka',price:8000},
+  {id:'p60',name:'Sink 25 mg',cat:'Vitaminlar',info:'30 ta tabletka',price:35000},
+  {id:'p61',name:'Yod 200 mkg',cat:'Vitaminlar',info:'100 ta tabletka',price:25000},
+  {id:'p62',name:'Asparkam',cat:'Vitaminlar',info:'50 ta tabletka',price:8000},
+  {id:'p63',name:'Bolalar multivitamin sirop',cat:'Vitaminlar',info:'150 ml',price:60000},
+  {id:'p64',name:'Melatonin 3 mg',cat:'Vitaminlar',info:'30 ta tabletka',price:60000},
+  {id:'p65',name:'Glitsin 100 mg',cat:'Vitaminlar',info:'50 ta tabletka',price:10000},
+  {id:'p66',name:'Yod eritmasi 5%',cat:'Teri va yaralar',info:'10 ml',price:5000},
+  {id:'p67',name:'Zelyonka',cat:'Teri va yaralar',info:'10 ml',price:4000},
+  {id:'p68',name:'Vodorod peroksid 3%',cat:'Teri va yaralar',info:'40 ml',price:3000},
+  {id:'p69',name:'Xlorgeksidin 0.05%',cat:'Teri va yaralar',info:'100 ml',price:12000},
+  {id:'p70',name:'Levomekol malham',cat:'Teri va yaralar',info:'40 g',price:28000},
+  {id:'p71',name:'Pantenol sprey',cat:'Teri va yaralar',info:'58 g',price:55000},
+  {id:'p72',name:'Bepanten krem',cat:'Teri va yaralar',info:'30 g',price:85000},
+  {id:'p73',name:'Sink malham',cat:'Teri va yaralar',info:'25 g',price:8000},
+  {id:'p74',name:'Terbinafin krem',cat:'Teri va yaralar',info:'15 g',price:40000},
+  {id:'p75',name:'Klotrimazol krem',cat:'Teri va yaralar',info:'20 g',price:15000},
+  {id:'p76',name:'Leykoplastir',cat:'Teri va yaralar',info:'5 sm × 500 sm',price:5000},
+  {id:'p77',name:'Vizin Klassik ko‘z tomchisi',cat:'Ko‘z va quloq',info:'15 ml',price:70000},
+  {id:'p78',name:'Albucid 20%',cat:'Ko‘z va quloq',info:'10 ml',price:6000},
+  {id:'p79',name:'Oksolin malham',cat:'Ko‘z va quloq',info:'10 g',price:5000},
+  {id:'p80',name:'Otipaks quloq tomchisi',cat:'Ko‘z va quloq',info:'15 ml',price:55000},
+  {id:'p81',name:'Elektron termometr',cat:'Asboblar',info:'1 dona',price:30000},
+  {id:'p82',name:'Peshona termometri (infraqizil)',cat:'Asboblar',info:'1 dona',price:180000},
+  {id:'p83',name:'Qon bosimi o‘lchagich avtomatik',cat:'Asboblar',info:'1 dona',price:350000},
+  {id:'p84',name:'Glyukometr',cat:'Asboblar',info:'1 dona',price:200000},
+  {id:'p85',name:'Pulsoksimetr',cat:'Asboblar',info:'1 dona',price:130000},
+  {id:'p86',name:'Ingalyator (kompressorli)',cat:'Asboblar',info:'1 dona',price:450000},
+  {id:'p87',name:'Tibbiy niqob',cat:'Asboblar',info:'50 dona',price:25000},
+  {id:'p88',name:'Rezina qo‘lqop',cat:'Asboblar',info:'100 dona',price:40000},
+  {id:'p89',name:'Issiq suv grelkasi',cat:'Asboblar',info:'1 dona',price:20000},
+  {id:'p90',name:'Haftalik dori qutisi',cat:'Asboblar',info:'1 dona',price:25000},
+  {id:'p91',name:'Spirt 70%',cat:'Asboblar',info:'100 ml',price:8000},
+  {id:'p92',name:'Qo‘l uchun antiseptik gel',cat:'Asboblar',info:'100 ml',price:15000},
+  {id:'p93',name:'Amoksitsillin 500 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p94',name:'Azitromitsin 500 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p95',name:'Siprofloksatsin 500 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p96',name:'Metformin 500 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p97',name:'Amlodipin 5 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p98',name:'Enalapril 10 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p99',name:'Losartan 50 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true},
+  {id:'p100',name:'Atorvastatin 20 mg',cat:'Retsept bilan',info:'Faqat shifokor retsepti bilan',price:0,rx:true}
+];
+let cart = {}, curCat = 'Hammasi';
+try{ cart = JSON.parse(localStorage.getItem('dori_cart')||'{}'); }catch(e){}
+const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so‘m';
+function saveCart(){ try{ localStorage.setItem('dori_cart',JSON.stringify(cart)); }catch(e){} }
+
+function showTab(shop){
+  $('viewRem').hidden = shop; $('viewShop').hidden = !shop; $('viewMap').hidden = true;
+  $('tabRem').setAttribute('aria-selected', String(!shop));
+  $('tabShop').setAttribute('aria-selected', String(shop));
+  $('tabMap').setAttribute('aria-selected','false');
+  if(shop) renderShop();
+}
+function showMap(){
+  $('viewRem').hidden = true; $('viewShop').hidden = true; $('viewMap').hidden = false;
+  $('tabRem').setAttribute('aria-selected','false');
+  $('tabShop').setAttribute('aria-selected','false');
+  $('tabMap').setAttribute('aria-selected','true');
+  renderPharm();
+}
+$('tabRem').onclick = ()=>showTab(false);
+$('tabShop').onclick = ()=>showTab(true);
+$('tabMap').onclick = ()=>showMap();
+
+function renderShop(){
+  const cats = ['Hammasi',...new Set(PRODUCTS.map(p=>p.cat))];
+  $('cats').innerHTML = cats.map(c=>`<button class="cat" type="button" data-cat="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}</button>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p=>(curCat==='Hammasi'||p.cat===curCat) && p.name.toLowerCase().includes(q));
+  $('shopList').innerHTML = list.length ? list.map(p=>`
+    <div class="prod">
+      <div class="pill"></div>
+      <div class="pi">${esc(p.name)}${p.rx?'<span class="rxtag">Retsept</span>':''}<small>${esc(p.info)}</small>${p.rx?'':`<span class="price">${money(p.price)}</span>`}</div>
+      <div class="pa">
+        <button class="mini add" data-add="${p.id}" type="button" ${p.rx?'disabled':''}>${p.rx?'Retsept kerak':'Savatga'}</button>
+        <button class="mini" data-rem="${p.id}" type="button">Eslatma</button>
+      </div>
+    </div>`).join('') : '<p class="empty-t">Hech narsa topilmadi.</p>';
+  renderCart();
+}
+
+function renderCart(){
+  const items = Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id===id),q:cart[id]})).filter(x=>x.p&&x.q>0);
+  const count = items.reduce((a,x)=>a+x.q,0);
+  $('cartCnt').textContent = count; $('cartCnt').hidden = !count;
+  $('menuCnt').textContent = count; $('menuCnt').hidden = !count;
+  $('checkout').style.display = items.length ? 'block' : 'none';
+  if(!items.length){ $('cartList').innerHTML='<p class="empty-t">Savat bo‘sh. Katalogdan dori tanlang.</p>'; return; }
+  const total = items.reduce((a,x)=>a+x.p.price*x.q,0);
+  $('cartList').innerHTML = items.map(x=>`
+    <div class="crow">
+      <div class="cn">${esc(x.p.name)}<br><span class="note">${money(x.p.price)}</span></div>
+      <div class="qty"><button data-dec="${x.p.id}" type="button" aria-label="Kamaytirish">−</button><b>${x.q}</b><button data-inc="${x.p.id}" type="button" aria-label="Ko‘paytirish">+</button></div>
+    </div>`).join('') + `<div class="total"><span>Jami</span><span>${money(total)}</span></div>`;
+}
+
+$('q').oninput = renderShop;
+$('cats').onclick = e=>{ const c=e.target.dataset.cat; if(c){ curCat=c; renderShop(); } };
+$('shopList').onclick = e=>{
+  const a=e.target.dataset.add, r=e.target.dataset.rem;
+  if(a){ cart[a]=(cart[a]||0)+1; saveCart(); renderCart(); }
+  if(r){
+    const p=PRODUCTS.find(x=>x.id===r);
+    showTab(false); $('name').value=p.name; $('dose').value=p.info;
+    $('name').scrollIntoView({block:'center'}); $('time').focus();
+  }
+};
+$('cartList').onclick = e=>{
+  const i=e.target.dataset.inc, d=e.target.dataset.dec;
+  if(i) cart[i]=(cart[i]||0)+1;
+  if(d){ cart[d]=(cart[d]||0)-1; if(cart[d]<=0) delete cart[d]; }
+  if(i||d){ saveCart(); renderCart(); }
+};
+$('order').onclick = ()=>{
+  const name=$('cName').value.trim(), phone=$('cPhone').value.trim(), addr=$('cAddr').value.trim();
+  const msg=$('orderMsg'); msg.style.display='block';
+  if(!name||!phone||!addr){ msg.textContent='Ism, telefon va manzilni to‘ldiring.'; return; }
+  const items = Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id===id),q:cart[id]})).filter(x=>x.p&&x.q>0);
+  const total = items.reduce((a,x)=>a+x.p.price*x.q,0);
+  const text = 'Yangi buyurtma\n'+items.map(x=>'• '+x.p.name+' × '+x.q+' = '+money(x.p.price*x.q)).join('\n')
+    +'\nJami: '+money(total)+'\nIsm: '+name+'\nTelefon: '+phone+'\nManzil: '+addr;
+  if(SHOP.telegram){
+    window.open('https://t.me/'+SHOP.telegram.replace('@','')+'?text='+encodeURIComponent(text),'_blank');
+    msg.textContent='Telegram ochildi. Xabarni yuboring, buyurtma tasdiqlanadi.';
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(
+      ()=>{ msg.textContent='Buyurtma matni nusxalandi. Uni dorixonaga yuboring:\n\n'+text; },
+      ()=>{ msg.textContent='Buyurtma matni:\n\n'+text; });
+  } else { msg.textContent='Buyurtma matni:\n\n'+text; }
+};
+renderCart();
+
+// ===== Aptekalar joylashuvi =====
+// O‘z aptekalaringizni shu ro‘yxatga yozing (lat/lng — xaritadan nusxalangan koordinata, ixtiyoriy):
+const APTEKALAR = [
+  // {name:'Apteka nomi', address:'Toshkent, ... ko‘chasi, 12', phone:'+998901234567', hours:'08:00–22:00', lat:41.3111, lng:69.2797}
+];
+let me = null;
+function km(a,b,c,d){ const R=6371,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r;
+  const x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function mapLink(a){
+  return (typeof a.lat==='number' && typeof a.lng==='number')
+    ? 'https://www.google.com/maps/search/?api=1&query='+a.lat+','+a.lng
+    : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.name+' '+(a.address||''));
+}
+function renderPharm(){
+  const q = $('phq').value.trim().toLowerCase();
+  let list = APTEKALAR.filter(a=>(a.name+' '+(a.address||'')).toLowerCase().includes(q)).map(a=>({a,d:(me&&typeof a.lat==='number')?km(me.lat,me.lng,a.lat,a.lng):null}));
+  list.sort((x,y)=>(x.d??1e9)-(y.d??1e9));
+  $('pharmList').innerHTML = list.length ? list.map(({a,d})=>{
+    const tel = (a.phone||'').replace(/[^\d+]/g,'');
+    return `<div class="ph">${d!==null?`<span class="dist">${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</span>`:''}<b>${esc(a.name)}</b>
+      <small>${esc(a.address||'')}</small>${a.hours?`<small>Ish vaqti: ${esc(a.hours)}</small>`:''}
+      <div class="links"><a href="${mapLink(a)}" target="_blank" rel="noopener">Xaritada ochish</a>${tel?`<a href="tel:${tel}">Qo‘ng‘iroq</a>`:''}</div></div>`;
+  }).join('') : '<p class="empty-t">'+(APTEKALAR.length?'Hech narsa topilmadi.':'Hali aptekalar qo‘shilmagan. Yuqoridagi tugma bilan xaritadan yaqin aptekalarni toping.')+'</p>';
+}
+$('phq').oninput = renderPharm;
+$('locate').onclick = ()=>{
+  const m=$('locMsg'); m.style.display='block';
+  if(!navigator.geolocation){ m.textContent='Brauzeringiz joylashuvni qo‘llamaydi. Pastdagi xarita tugmalaridan foydalaning.'; return; }
+  m.textContent='Joylashuv aniqlanmoqda...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    me={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    $('gmap').href='https://www.google.com/maps/search/apteka/@'+me.lat+','+me.lng+',15z';
+    $('ymap').href='https://yandex.uz/maps/?ll='+me.lng+'%2C'+me.lat+'&z=15&text=apteka';
+    m.textContent='Joylashuv aniqlandi. Xaritani tanlang:'; renderPharm();
+  }, err=>{
+    m.textContent = err.code===1 ? 'Joylashuvga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering yoki pastdagi xarita tugmalarini ishlating.' : 'Joylashuvni aniqlab bo‘lmadi. Xarita tugmalarini ishlating.';
+  }, {enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+};
+
+// ===== Menyu =====
+function openMenu(open){
+  $('drawer').classList.toggle('open',open); $('scrim').classList.toggle('open',open);
+  $('menuBtn').setAttribute('aria-expanded',String(open));
+  if(open){ const f=$('drawer').querySelector('.mi'); if(f) f.focus(); } else $('menuBtn').focus();
+}
+function goTo(id){
+  const jump = el => setTimeout(()=>{ el.scrollIntoView({behavior:'smooth',block:'start'}); },50);
+  if(id==='today'){ showTab(false); jump($('today').closest('.card')); }
+  else if(id==='meds'){ showTab(false); jump($('list').closest('.card')); }
+  else if(id==='add'){ showTab(false); jump($('name').closest('.card')); setTimeout(()=>$('name').focus(),400); }
+  else if(id==='shop'){ showTab(true); jump($('viewShop')); }
+  else if(id==='cart'){ showTab(true); jump($('cartCard')); }
+  else if(id==='map'){ showMap(); jump($('viewMap')); }
+  else if(id==='notify'){ showTab(false); $('perm').click(); jump($('perm')); }
+}
+$('menuBtn').onclick = ()=>openMenu(!$('drawer').classList.contains('open'));
+$('scrim').onclick = ()=>openMenu(false);
+$('drawer').onclick = e=>{
+  const b=e.target.closest('.mi'); if(!b) return;
+  $('drawer').classList.remove('open'); $('scrim').classList.remove('open');
+  $('menuBtn').setAttribute('aria-expanded','false');
+  goTo(b.dataset.go);
+};
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('drawer').classList.contains('open')) openMenu(false); });
 </script>
 </body>
 </html>
